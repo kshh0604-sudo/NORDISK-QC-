@@ -1,0 +1,4350 @@
+<title>26FW QC 현황</title>
+<style>
+  :root {
+    color-scheme: light;
+    --navy: #14213d;
+    --navy-light: #1f2f52;
+    --accent: #e07a3f;
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --border: #e2e4e9;
+    --text: #1c1f26;
+    --muted: #6b7280;
+    --women: #d6336c;
+    --uni: #495057;
+    --men: #1c7ed6;
+    --kids: #2f9e44;
+    --row-even: #fafbfc;
+    --row-hover: #f0f3f9;
+    --alert-bg: #fff5f5;
+    --alert-border: #ffc9c9;
+    --alert-tag-bg: #ffe3e3;
+    --alert-tag-text: #c92a2a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --navy: #1b2540;
+      --navy-light: #263760;
+      --accent: #f0925f;
+      --bg: #0f1216;
+      --card: #171a1f;
+      --border: rgba(255,255,255,0.12);
+      --text: #f2f3f5;
+      --muted: #9aa0a9;
+      --women: #f06592;
+      --uni: #a7acb3;
+      --men: #5ea1e6;
+      --kids: #5fbb75;
+      --row-even: #1a1d22;
+      --row-hover: #20242c;
+      --alert-bg: #2a1616;
+      --alert-border: #5c2626;
+      --alert-tag-bg: #3a1616;
+      --alert-tag-text: #f28b8b;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --navy: #1b2540;
+    --navy-light: #263760;
+    --accent: #f0925f;
+    --bg: #0f1216;
+    --card: #171a1f;
+    --border: rgba(255,255,255,0.12);
+    --text: #f2f3f5;
+    --muted: #9aa0a9;
+    --women: #f06592;
+    --uni: #a7acb3;
+    --men: #5ea1e6;
+    --kids: #5fbb75;
+    --row-even: #1a1d22;
+    --row-hover: #20242c;
+    --alert-bg: #2a1616;
+    --alert-border: #5c2626;
+    --alert-tag-bg: #3a1616;
+    --alert-tag-text: #f28b8b;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --navy: #14213d;
+    --navy-light: #1f2f52;
+    --accent: #e07a3f;
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --border: #e2e4e9;
+    --text: #1c1f26;
+    --muted: #6b7280;
+    --women: #d6336c;
+    --uni: #495057;
+    --men: #1c7ed6;
+    --kids: #2f9e44;
+    --row-even: #fafbfc;
+    --row-hover: #f0f3f9;
+    --alert-bg: #fff5f5;
+    --alert-border: #ffc9c9;
+    --alert-tag-bg: #ffe3e3;
+    --alert-tag-text: #c92a2a;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 22px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  header .title-block h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 0.3px;
+  }
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+  }
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .card.total {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .card.total .season { color: #fff; }
+  .card.total .stat-row { color: #cbd4e5; }
+  .card.total .stat-row b { color: #fff; }
+  .card .season {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card.total .season { color: #fff; }
+  .card .season::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 3px 0;
+    color: var(--muted);
+  }
+  .stat-row b {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 34px 0 12px;
+  }
+  .section-title h2 {
+    font-size: 18px;
+    margin: 0;
+    color: var(--navy);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .section-title h2 { color: var(--text); }
+  }
+  :root[data-theme="dark"] .section-title h2 { color: var(--text); }
+  .section-title .range {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: 13px;
+  }
+  thead th {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 10px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody tr:nth-child(even) { background: var(--row-even); }
+  tbody tr:hover { background: var(--row-hover); }
+  tbody tr.date-break td { border-top: 2px solid var(--navy); }
+  .date-cell { font-weight: 600; color: var(--navy); }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .date-cell { color: var(--accent); }
+  }
+  :root[data-theme="dark"] .date-cell { color: var(--accent); }
+  .pattern-cell { color: var(--text); font-weight: 400; }
+  .name-col { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mid-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .mid-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .dot-women { background: var(--women); }
+  .dot-uni { background: var(--uni); }
+  .dot-men { background: var(--men); }
+  .dot-kids { background: var(--kids); }
+  .legend {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .alert-box {
+    background: var(--alert-bg);
+    border: 1px solid var(--alert-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .alert-box table { border: none; }
+  .alert-empty {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 6px 2px;
+  }
+  .alert-example-tag {
+    display: inline-block;
+    font-size: 10px;
+    background: var(--alert-tag-bg);
+    color: var(--alert-tag-text);
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-left: 6px;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .cadence {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .date-select {
+    font-size: 13px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    main { animation: fade-in 0.15s ease-out; }
+  }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+</style>
+
+<header>
+  <div class="title-block">
+    <h1 id="pageTitle">26FW QC 현황</h1>
+  </div>
+</header>
+
+<main>
+
+  <div class="summary-cards" id="summaryCards"></div>
+
+  <div class="section-title">
+    <h2>미회신 10일 이상 품번</h2>
+  </div>
+  <div class="alert-box">
+    <table id="alertTable">
+      <thead>
+        <tr>
+          <th>상품코드</th>
+          <th>상품명</th>
+          <th>디자이너</th>
+          <th>기획MD</th>
+          <th>소싱MD</th>
+          <th>패턴사</th>
+          <th>미회신일수</th>
+        </tr>
+      </thead>
+      <tbody id="alertBody"></tbody>
+    </table>
+    <div class="alert-empty" id="alertEmpty" style="display:none;">현재 미회신 10일 이상 품번이 없습니다.</div>
+  </div>
+
+  <div class="section-title">
+    <h2 id="weekTitle">QC 스케줄</h2>
+    <span class="range" id="weekRange"></span>
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">세부 QC 스케줄은 매일 오후 2시에 업데이트됩니다.</div>
+
+  <select class="date-select" id="dateFilter"></select>
+
+  <div class="card" style="margin-bottom:14px; text-align:left;">
+    <div class="season">모델 일정</div>
+    <div class="stat-row" style="justify-content:flex-start; gap:10px;"><span>남자</span><b>수요일, 금요일 오전 10시</b></div>
+    <div class="stat-row" style="justify-content:flex-start; gap:10px;"><span>여자</span><b>화요일, 목요일 오후 2시</b></div>
+  </div>
+
+  <div class="legend">
+    <span><span class="mid-dot dot-uni"></span>유니(U)</span>
+    <span><span class="mid-dot dot-men"></span>남자(M)</span>
+    <span><span class="mid-dot dot-women"></span>여자(W)</span>
+    <span><span class="mid-dot dot-kids"></span>키즈(X)</span>
+  </div>
+
+  <table id="scheduleTable">
+    <thead>
+      <tr>
+        <th>리뷰일자</th>
+        <th>시간</th>
+        <th>업체</th>
+        <th>상품코드</th>
+        <th>상품명</th>
+        <th>디자이너</th>
+        <th>패턴사</th>
+        <th>기획MD</th>
+        <th>소싱MD</th>
+      </tr>
+    </thead>
+    <tbody id="scheduleBody"></tbody>
+  </table>
+
+</main>
+
+<script>
+const SUMMARY = {
+    "as_of":  "2026-08-02",
+    "rows":  [
+                 {
+                     "season":  "FALL",
+                     "styles":  55,
+                     "app_done":  55,
+                     "app_pct":  1,
+                     "not_received":  0,
+                     "reqc":  0,
+                     "in_approval":  0
+                 },
+                 {
+                     "season":  "WINTER",
+                     "styles":  119,
+                     "app_done":  119,
+                     "app_pct":  1,
+                     "not_received":  0,
+                     "reqc":  0,
+                     "in_approval":  0
+                 },
+                 {
+                     "season":  "TTL",
+                     "styles":  174,
+                     "app_done":  174,
+                     "app_pct":  1,
+                     "not_received":  0,
+                     "reqc":  0,
+                     "in_approval":  0
+                 }
+             ]
+};
+const DETAIL = [
+    {
+        "code":  "OWW26511",
+        "name":  "프리그 크리스탈다운 후디 점퍼 - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OUW26571",
+        "name":  "로키 라이트 크리트탈다운 후디 점퍼 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OMW26573",
+        "name":  "로키 드라이 크리스탈다운 베스트 - M",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OUW26502",
+        "name":  "아몬드 스탠드넥 경량 크리스탈 다운 자켓 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OUW26503",
+        "name":  "아몬드 경량 크리스탈 다운 베스트 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  15
+    },
+    {
+        "code":  "OMW26504",
+        "name":  "바이레 후드 경량 크리스탈 다운 자켓 - M",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  6
+    },
+    {
+        "code":  "OWW26505",
+        "name":  "바이레 후드 경량 크리스탈 다운 자켓 - W",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  15
+    },
+    {
+        "code":  "OMW26573",
+        "name":  "로키 드라이 크리스탈다운 베스트 - M",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OUW26572",
+        "name":  "로키 드라이 크리스탈다운 후디 점퍼 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OUW26571",
+        "name":  "로키 라이트 크리스탈다운 후디 점퍼 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  23
+    },
+    {
+        "code":  "OMW26504",
+        "name":  "바이레 후드 경량 크리스탈 다운 자켓 - M",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OUW26502",
+        "name":  "아몬드 스탠드넥 경량 크리스탈 다운 자켓 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OUW26503",
+        "name":  "아몬드 경량 크리스탈 다운 베스트 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OMW26529",
+        "name":  "아몬드 경량 크리스탈 다운 자켓 - M",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OWW26530",
+        "name":  "아몬드 경량 크리스탈 다운 자켓 - W",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OWW26124",
+        "name":  "케이블 자가드 후디 집업 - W",
+        "designer":  "우화진",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OWW26Q03",
+        "name":  "케이블 자가드 스커트 - W",
+        "designer":  "우화진",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OWW26336",
+        "name":  "케이블 자가드 트레이닝 스트레이트 팬츠 - W",
+        "designer":  "우화진",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OUU26303",
+        "name":  "우븐 카고 팬츠 (와이드 핏) - U",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  18
+    },
+    {
+        "code":  "OWU26305",
+        "name":  "베이직 스트레이트 팬츠 (레귤러 핏) - W",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OWW26509",
+        "name":  "에이르 크리스탈 다운 자켓 - W",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OWU26172",
+        "name":  "로프텐 후디 자켓 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OWW26Q02",
+        "name":  "패딩 벌룬 스커트 - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OUW26180",
+        "name":  "WOOL 100 플리스 자켓 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OWW26579",
+        "name":  "카르베S 드라이 크리스탈다운 점퍼 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OUU26273",
+        "name":  "와플 반집업 후디 맨투맨 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  27
+    },
+    {
+        "code":  "OWW26117",
+        "name":  "트리니티 퀼팅 자켓 LONG (3WAY) - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OWW26116",
+        "name":  "트리니티 퀼팅 자켓 SHORT (3WAY) - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OWW26602",
+        "name":  "트리니티 퀼팅 베스트 (3WAY) - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OWW26W01",
+        "name":  "퀼팅 집업 원피스 - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OWW26511",
+        "name":  "프리그 크리스탈다운 후디 점퍼 - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  6
+    },
+    {
+        "code":  "OWW26512",
+        "name":  "프리그 크리스탈다운 베스트 - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OWW26507",
+        "name":  "스카겐 경량 크리스탈 다운 자켓 (Reversible) - W",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  15
+    },
+    {
+        "code":  "OWU26102",
+        "name":  "벌룬 봄버 후디 자켓 - W",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OUW26515",
+        "name":  "렘비 크리스탈다운 푸퍼 베스트 - U",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OMW26K05",
+        "name":  "버튼넥 자가드 스웨터 - M",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  4
+    },
+    {
+        "code":  "OMW26K06",
+        "name":  "버튼넥 투톤 스웨터 - M",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  4
+    },
+    {
+        "code":  "OMW26114",
+        "name":  "티르 퀼팅 후디 자켓 - M",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OMU26101",
+        "name":  "유틸리티 후디 자켓 - M",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OMW26508",
+        "name":  "에이르 크리스탈 다운 자켓 - M",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OMW26578",
+        "name":  "카르베S 드라이 크리스탈다운 점퍼 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OMU26171",
+        "name":  "로프텐 후디 자켓 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  26
+    },
+    {
+        "code":  "OUW26180",
+        "name":  "WOOL 100 플리스 자켓 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OUW26580",
+        "name":  "크리스탈다운 롱점퍼 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OMW26471",
+        "name":  "LNT 패딩 셔츠 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  24
+    },
+    {
+        "code":  "OMW26178",
+        "name":  "[HYGGE HIKE] 롱파일 플리스 스탠드넥 자켓 - M",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OMW26573",
+        "name":  "로키 드라이 크리스탈다운 베스트 - M",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OUW26515",
+        "name":  "렘비 크리스탈다운 푸퍼 베스트 - U",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OWW26K01",
+        "name":  "데니쉬 패턴 후디 집업 스웨터 - W",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  2
+    },
+    {
+        "code":  "OWW26318",
+        "name":  "기모 스트레이트 팬츠 (릴렉스 핏) - W",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OWU26106",
+        "name":  "워시드 후디 자켓 - W",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OWW26518",
+        "name":  "올보르 DRY 크리스탈다운 후디 점퍼 - W",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OWW26514",
+        "name":  "렘비 스탠드넥 크리스탈다운 점퍼 - W",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OWU26108",
+        "name":  "워시드 MA-1 자켓 - W",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  2
+    },
+    {
+        "code":  "OMU26372",
+        "name":  "캠핑 카고 팬츠 (릴렉스 핏) - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  28
+    },
+    {
+        "code":  "OMU26371",
+        "name":  "베이직 스트레이트 팬츠 (레귤러 핏) - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  28
+    },
+    {
+        "code":  "OMU26373",
+        "name":  "LNT 캠핑 파라슈트 팬츠 (릴렉스 핏) - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  28
+    },
+    {
+        "code":  "OMU26301",
+        "name":  "리베 커브드 팬츠 (와이드 핏) - M",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  29
+    },
+    {
+        "code":  "OUU26303",
+        "name":  "우븐 카고 팬츠 (와이드 핏) - U",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OMU26304",
+        "name":  "베이직 스트레이트 팬츠 (레귤러 핏) - M",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  15
+    },
+    {
+        "code":  "OMW26506",
+        "name":  "스카겐 경량 크리스탈 다운 자켓 (Reversible) - M",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OMU26107",
+        "name":  "워시드 MA-1 자켓 - M",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OMW26517",
+        "name":  "올보르 DRY 크리스탈다운 후디 점퍼 - M",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  16
+    },
+    {
+        "code":  "OMW26513",
+        "name":  "렘비 스탠드넥 크리스탈다운 점퍼 - M",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  16
+    },
+    {
+        "code":  "OUW26109",
+        "name":  "앙커 덱 점퍼 - U",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OMW26527",
+        "name":  "실케보르G 크리스탈 구스다운 디테쳐블 점퍼 (고어 윈드스토퍼) - M",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OUW26173",
+        "name":  "[HYGGE HIKE] 프리마로프트 경량 패딩 후디 자켓 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OUW26574",
+        "name":  "크리스탈 구스다운 경량 후디 점퍼 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  19
+    },
+    {
+        "code":  "OUW26575",
+        "name":  "크리스탈 구스다운 경량 후디 베스트 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  19
+    },
+    {
+        "code":  "OUW26224",
+        "name":  "윈터 카툰 그래픽 기모 맨투맨 - U",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  19
+    },
+    {
+        "code":  "OUU26208",
+        "name":  "바시티 레터링 그래픽 맨투맨 - U",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  27
+    },
+    {
+        "code":  "OUU26206",
+        "name":  "스몰 폴라베어 맨투맨 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  27
+    },
+    {
+        "code":  "OMW26K02",
+        "name":  "데니쉬 패턴 집업 스웨터 - M",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OMW26126",
+        "name":  "빅 코듀로이 후디 집업 - M",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  26
+    },
+    {
+        "code":  "OMW26227",
+        "name":  "빅 코듀로이 반집업 맨투맨 - M",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  26
+    },
+    {
+        "code":  "OMW26338",
+        "name":  "빅 코듀로이 트레이닝 스트레이트 팬츠 - M",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OUU26271",
+        "name":  "소로나 그래픽 긴팔 티셔츠 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  27
+    },
+    {
+        "code":  "OUU26273",
+        "name":  "와플 반집업 후디 맨투맨 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  19
+    },
+    {
+        "code":  "OMU26274",
+        "name":  "와플 맨투맨 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  19
+    },
+    {
+        "code":  "OUW26179",
+        "name":  "유틸리티 플리스 자켓 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OUW26671",
+        "name":  "유틸리티 플리스 베스트 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OMW26581",
+        "name":  "펜리르 고어 윈드스토퍼 크리스탈 구스 다운 자켓 - M",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  17
+    },
+    {
+        "code":  "OMW26176",
+        "name":  "[HYGGE HIKE] 프리마로프트 이볼브 플리스 자켓 - M",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OMU26105",
+        "name":  "워시드 후디 자켓 - M",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OUU26404",
+        "name":  "코듀로이 체크 셔츠 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  19
+    },
+    {
+        "code":  "OUU26403",
+        "name":  "플란넬 체크 셔츠 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  26
+    },
+    {
+        "code":  "OWW26125",
+        "name":  "저지 기모 코듀로이 스탠넥 집업 - W",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  4
+    },
+    {
+        "code":  "OWW26337",
+        "name":  "저지 기모 코듀로이 트레이닝 스트레이트 팬츠 - W",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  24
+    },
+    {
+        "code":  "OWU26123",
+        "name":  "자가드 후디 집업 - W",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OWW26516",
+        "name":  "에르다 스웨이드 크리스탈다운 점퍼 - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  15
+    },
+    {
+        "code":  "OWW26526",
+        "name":  "스카디 크리스탈다운 점퍼 LONG - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  15
+    },
+    {
+        "code":  "OWW26524",
+        "name":  "허그 크리스탈 구스다운 점퍼 - W",
+        "designer":  "우화진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  4
+    },
+    {
+        "code":  "OWW26525",
+        "name":  "허그 크리스탈다운 후디 점퍼 - W",
+        "designer":  "우화진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  4
+    },
+    {
+        "code":  "OWW26510",
+        "name":  "니트 카라 경량 크리스탈 다운 자켓 - W",
+        "designer":  "하준길",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  24
+    },
+    {
+        "code":  "OWU26313",
+        "name":  "와이드 치노 팬츠 (와이드 핏) - W",
+        "designer":  "최예나",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  23
+    },
+    {
+        "code":  "OWW26528",
+        "name":  "실케보르G 크리스탈 구스다운 사파리 점퍼 (고어 윈드스토퍼) - W",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  16
+    },
+    {
+        "code":  "OUW26109",
+        "name":  "앙커 덱 점퍼 - U",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OUW26179",
+        "name":  "유틸리티 플리스 자켓 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  2
+    },
+    {
+        "code":  "OUW26671",
+        "name":  "유틸리티 플리스 베스트 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  2
+    },
+    {
+        "code":  "OWW26174",
+        "name":  "[HYGGE HIKE] 프리마로프트 경량 패딩 후디 자켓 - W",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OUW26173",
+        "name":  "[HYGGE HIKE] 프리마로프트 경량 패딩 후디 자켓 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  16
+    },
+    {
+        "code":  "OUW26575",
+        "name":  "크리스탈 구스다운 경량 후디 베스트 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OUW26574",
+        "name":  "크리스탈 구스다운 경량 후디 점퍼 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OMW26520",
+        "name":  "오후스 DRY 크리스탈다운 점퍼 - M",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  10
+    },
+    {
+        "code":  "OMW26175",
+        "name":  "[HYGGE HIKE] 프리마로프트 인슐레이션 후드 자켓 - M",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  31
+    },
+    {
+        "code":  "OUW26572",
+        "name":  "로키 드라이 크리스탈다운 후디 점퍼 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OUW26376",
+        "name":  "[HYGGE HIKE] 기모 우븐 트레이닝 팬츠 (릴렉스 핏) - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  22
+    },
+    {
+        "code":  "OMW26314",
+        "name":  "리베 기모 커브드 팬츠 (와이드 핏) - M",
+        "designer":  "최예나",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  22
+    },
+    {
+        "code":  "OMU26312",
+        "name":  "와이드 치노 팬츠 (와이드 핏) - M",
+        "designer":  "최예나",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  23
+    },
+    {
+        "code":  "OMW26374",
+        "name":  "기모 스트레치 커브드 팬츠 (와이드 핏) - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  23
+    },
+    {
+        "code":  "OMW26317",
+        "name":  "기모 스트레이트 팬츠 (릴렉스 핏) - M",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  23
+    },
+    {
+        "code":  "OMU26309",
+        "name":  "데님 팬츠 (릴렉스 핏) - M",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  10
+    },
+    {
+        "code":  "OMU26103",
+        "name":  "데님 워크 자켓 - M",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  10
+    },
+    {
+        "code":  "OUU26402",
+        "name":  "데님 셔츠 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OUW26406",
+        "name":  "데님 패딩 셔켓 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OUU26121",
+        "name":  "레터링 후디 집업 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  23
+    },
+    {
+        "code":  "OUU26331",
+        "name":  "스몰 폴라베어 트레이닝 스트레이트 팬츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  23
+    },
+    {
+        "code":  "OUW26226",
+        "name":  "아이스스케이팅 그래픽 기모 후디 티셔츠 - U",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  23
+    },
+    {
+        "code":  "OUU26209",
+        "name":  "캠핑 그래픽 후디 티셔츠 - U",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  23
+    },
+    {
+        "code":  "OUW26229",
+        "name":  "니트라이크 레터링 그래픽 기모 후디 티셔츠 - U",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  22
+    },
+    {
+        "code":  "OUU26121",
+        "name":  "레터링 후디 집업 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OUU26271",
+        "name":  "소로나 그래픽 긴팔 티셔츠 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OWU26Q71",
+        "name":  "캠핑 카고 스커트 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OWU26302",
+        "name":  "리베 커브드 팬츠 (와이드 핏)  - W",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OWU26307",
+        "name":  "글램퍼 퍼티그 팬츠 (릴렉스 핏) - W",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OWU26308",
+        "name":  "글램퍼 자수 팬츠 (릴렉스 핏) - W",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OWU26382",
+        "name":  "펜리르 랩 스커트 팬츠(릴렉스 핏) - W",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OWW26521",
+        "name":  "오후스 DRY 크리스탈다운 점퍼 - W",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OWW26177",
+        "name":  "[HYGGE HIKE] 프리마로프트 이볼브 플리스 자켓 - W",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OUW26571",
+        "name":  "로키 라이트 크리스탈다운 후디 점퍼 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OWW26582",
+        "name":  "펜리르 고어 윈드스토퍼 크리스탈 구스 다운 자켓 - W",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OUW26406",
+        "name":  "데님 패딩 셔켓 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OUU26402",
+        "name":  "데님 셔츠 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OWU26104",
+        "name":  "데님 워크 자켓 - W",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  29
+    },
+    {
+        "code":  "OWU26311",
+        "name":  "데님 팬츠 (와이드 핏) - W",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OWU26310",
+        "name":  "데님 팬츠 (릴렉스 핏) - W",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OMW26377",
+        "name":  "웜 기모 본딩 스트레이트 팬츠 (레귤러 핏) - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OMW26378",
+        "name":  "웜 기모 본딩 조거 팬츠 (레귤러 핏) - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OMW26316",
+        "name":  "기모 베이직 팬츠 (레귤러 핏) - M",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OUW26405",
+        "name":  "코듀로이 패딩 셔켓 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OMU26306",
+        "name":  "글램퍼 퍼티그 팬츠 (릴렉스 핏) - M",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OUW26335",
+        "name":  "스몰 폴라베어 기모 트레이닝 조거 팬츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OUW26223",
+        "name":  "데니쉬 그래픽 기모 맨투맨 - U",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OUW26225",
+        "name":  "화이트 베어 그래픽 기모 맨투맨 - U",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OUU26201",
+        "name":  "실케보르 그래픽 헤비웨이트 반팔 티셔츠 - U",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OUW26229",
+        "name":  "니트라이크 레터링 그래픽 기모 후디 티셔츠 - U",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  16
+    },
+    {
+        "code":  "OWW26277",
+        "name":  "폴라텍 플리스 버튼넥 티셔츠 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OWW26380",
+        "name":  "폴라텍 플리스 팬츠 (릴렉스 핏) - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OWW26278",
+        "name":  "그리드 패턴 플리스 버튼넥 티셔츠 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OWW26319",
+        "name":  "코듀로이 스커트 팬츠 - W",
+        "designer":  "우화진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  16
+    },
+    {
+        "code":  "OWW26321",
+        "name":  "코듀로이 커브드 팬츠 (와이드 핏) - W",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  17
+    },
+    {
+        "code":  "OWW26Q01",
+        "name":  "코듀로이 스커트 - W",
+        "designer":  "우화진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  17
+    },
+    {
+        "code":  "OWU26213",
+        "name":  "레이스 아플리케 맨투맨 - W",
+        "designer":  "우화진",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  17
+    },
+    {
+        "code":  "OWW26336",
+        "name":  "케이블 자가드 트레이닝 스트레이트 팬츠 - W",
+        "designer":  "우화진",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OUU26331",
+        "name":  "스몰 폴라베어 트레이닝 스트레이트 팬츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  17
+    },
+    {
+        "code":  "OUU26211",
+        "name":  "피그먼트 아플리케 후디 티셔츠 - U",
+        "designer":  "최예나",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  17
+    },
+    {
+        "code":  "OWW26315",
+        "name":  "리베 기모 커브드 팬츠 (와이드 핏) - W",
+        "designer":  "최예나",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  16
+    },
+    {
+        "code":  "OWW26375",
+        "name":  "기모 스트레치 커브드 팬츠 (와이드 핏) - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  17
+    },
+    {
+        "code":  "OUW26376",
+        "name":  "[HYGGE HIKE] 기모 우븐 트레이닝 팬츠 (릴렉스 핏) - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  16
+    },
+    {
+        "code":  "OMU26101",
+        "name":  "유틸리티 후디 자켓 - M",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OMW26522",
+        "name":  "하티 워시드 크리스탈다운 후디 점퍼 - M",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OMW26523",
+        "name":  "하티 워시드 코듀로이 크리스탈다운 후디 점퍼 - M",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OUW26111",
+        "name":  "휘게 노르딕패턴 플리스 후디 자켓 - U",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OUU26211",
+        "name":  "피그먼트 아플리케 후디 티셔츠 - U",
+        "designer":  "최예나",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  15
+    },
+    {
+        "code":  "OUU26204",
+        "name":  "[비메이트] 데니쉬 스트라이프 긴팔 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OUU26203",
+        "name":  "[비메이트] 멀티 스트라이프 긴팔 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OMW26276",
+        "name":  "그리드 패턴 플리스 버튼넥 티셔츠 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  15
+    },
+    {
+        "code":  "OMW26379",
+        "name":  "폴라텍 플리스 조거 팬츠 (릴렉스 핏) - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OMW26275",
+        "name":  "폴라텍 플리스 버튼넥 티셔츠 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OUW26179",
+        "name":  "유틸리티 플리스 자켓 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  23
+    },
+    {
+        "code":  "OXW26115",
+        "name":  "티르 퀼팅 후디 자켓 - K",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  2
+    },
+    {
+        "code":  "OXW26191",
+        "name":  "유틸리티 플리스 자켓 - K",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  28
+    },
+    {
+        "code":  "OXW26292",
+        "name":  "그리드 패턴 플리스 버튼넥 티셔츠 - K",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OXW26291",
+        "name":  "폴라텍 플리스 버튼넥 티셔츠 - K",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OXW26391",
+        "name":  "폴라텍 플리스 팬츠 (릴렉스 핏) - K",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OXU26214",
+        "name":  "멀티 스트라이프 긴팔 티셔츠 - K",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OXW26127",
+        "name":  "저지 기모 코듀로이 스탠넥 집업 - K",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  2
+    },
+    {
+        "code":  "OXW26339",
+        "name":  "저지 기모 코듀로이 트레이닝 스트레이트 팬츠 - K",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OXW26228",
+        "name":  "화이트 베어 그래픽 기모 맨투맨 - K",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  21
+    },
+    {
+        "code":  "OXW26519",
+        "name":  "올보르 DRY 크리스탈다운 후디 점퍼 - K",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  23
+    },
+    {
+        "code":  "OXW26112",
+        "name":  "휘게 노르딕패턴 플리스 후디 자켓 - K",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  28
+    },
+    {
+        "code":  "OXW26591",
+        "name":  "로키 라이트 크리스탈다운 후디 점퍼 - K",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  23
+    },
+    {
+        "code":  "OWW26511",
+        "name":  "프리그 크리스탈다운 후디 점퍼 - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  6
+    },
+    {
+        "code":  "OWW26110",
+        "name":  "노르딕 자카드 울 자켓 - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OWU26122",
+        "name":  "소프트 골지 후디 집업 - W",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OWU26212",
+        "name":  "소프트 골지 반집업 맨투맨 - W",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OWU26333",
+        "name":  "소프트 골지 트레이닝 스트레이트 팬츠 - W",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OUW26221",
+        "name":  "빅 폴라베어 기모 맨투맨 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OUW26222",
+        "name":  "빅 폴라베어 기모 후디 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  6
+    },
+    {
+        "code":  "OUU26202",
+        "name":  "[비메이트] 피그먼트 긴팔 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  20
+    },
+    {
+        "code":  "OUU26207",
+        "name":  "[비메이트] 피그먼트 레터링 그래픽 맨투맨 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OUU26332",
+        "name":  "[비메이트] 피그먼트 트레이닝 스트레이트 팬츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  6
+    },
+    {
+        "code":  "OUU26204",
+        "name":  "[비메이트] 데니쉬 스트라이프 긴팔 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OUU26203",
+        "name":  "[비메이트] 멀티 스트라이프 긴팔 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OWU26205",
+        "name":  "[비메이트] 멀티 스트라이프 긴팔 티셔츠 - W",
+        "designer":  "우화진",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  4
+    },
+    {
+        "code":  "OWW26W71",
+        "name":  "폴라텍 플리스 원피스 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  4
+    },
+    {
+        "code":  "OWU26172",
+        "name":  "로프텐 후디 자켓 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OWW26509",
+        "name":  "에이르 크리스탈 다운 자켓 - W",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  6
+    },
+    {
+        "code":  "OWW26113",
+        "name":  "휘게 노르딕패턴 플리스 자켓 - W",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OWW26601",
+        "name":  "휘게 노르딕패턴 플리스 베스트 (Reversible) - W",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OMW26320",
+        "name":  "코듀로이 커브드 카고 팬츠 (와이드 핏) - M",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OUU26303",
+        "name":  "우븐 카고 팬츠 (와이드 핏) = U",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  19
+    },
+    {
+        "code":  "OMW26279",
+        "name":  "[HYGGE HIKE] 프리마로프트 이볼브 반집업 후디 - M",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  3
+    },
+    {
+        "code":  "OUU26202",
+        "name":  "[비메이트] 피그먼트 긴팔 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  19
+    },
+    {
+        "code":  "OUU26207",
+        "name":  "[비메이트] 피그먼트 레터링 그래픽 맨투맨 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OUU26332",
+        "name":  "[비메이트] 피그먼트 트레이닝 스트레이트 팬츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OUW26221",
+        "name":  "빅 폴라베어 기모 맨투맨 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OUW26222",
+        "name":  "빅 폴라베어 기모 후디 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OWW26K04",
+        "name":  "[비메이트] 스트라이프 카라넥 스웨터 - W",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  2
+    },
+    {
+        "code":  "OUU26404",
+        "name":  "코듀로이 체크 셔츠 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  2
+    },
+    {
+        "code":  "OWU26771",
+        "name":  "펜리르 고어텍스 3L 자켓 - W",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  16
+    },
+    {
+        "code":  "OWW26577",
+        "name":  "하이퍼 크리스탈 구스다운 후디 점퍼 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OUU26272",
+        "name":  "LNT 그래픽 맨투맨 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  16
+    },
+    {
+        "code":  "OUW26334",
+        "name":  "스몰 폴라베어 기모 트레이닝 스트레이트 팬츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OUW26K03",
+        "name":  "[비메이트] 스트라이프 스웨터 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OMW26K05",
+        "name":  "버튼넥 자가드 스웨터 - M",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OMW26K06",
+        "name":  "버튼넥 투톤 스웨터 - M",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OMU26304",
+        "name":  "베이직 스트레이트 팬츠 (레귤러 핏) - M",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OMW26508",
+        "name":  "에이르 크리스탈 다운 자켓 - M",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OMW26178",
+        "name":  "[HYGGE HIKE] 롱파일 플리스 스탠드넥 자켓 - M",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OUU26272",
+        "name":  "LNT 그래픽 맨투맨 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OWW26579",
+        "name":  "카르베S 드라이 크리스탈다운 점퍼 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  18
+    },
+    {
+        "code":  "OWW26602",
+        "name":  "트리니티 퀼팅 베스트 (3WAY) - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OWW26116",
+        "name":  "트리니티 퀼팅 자켓 SHORT (3WAY) - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OWU26108",
+        "name":  "워시드 MA-1 자켓 - W",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  18
+    },
+    {
+        "code":  "OWW26525",
+        "name":  "허그 크리스탈다운 후디 점퍼 - W",
+        "designer":  "우화진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OMW26576",
+        "name":  "하이퍼 크리스탈 구스다운 후디 점퍼 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OWU26102",
+        "name":  "벌룬 봄버 후디 자켓 - W",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OMW26338",
+        "name":  "빅 코듀로이 트레이닝 스트레이트 팬츠 - M",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OUW26222",
+        "name":  "빅 폴라베어 기모 후디 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OMU26274",
+        "name":  "와플 맨투맨 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OUU26273",
+        "name":  "와플 반집업 후디 맨투맨 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OMU26107",
+        "name":  "워시드 MA-1 자켓 - M",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OMW26527",
+        "name":  "실케보르G 크리스탈 구스다운 디테쳐블 점퍼 (고어 윈드스토퍼) - M",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OMW26114",
+        "name":  "티르 퀼팅 후디 자켓 - M",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OUW26671",
+        "name":  "유틸리티 플리스 베스트 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OUW26580",
+        "name":  "크리스탈다운 롱점퍼 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OMW26578",
+        "name":  "카르베S 드라이 크리스탈다운 점퍼 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OUU26404",
+        "name":  "코듀로이 체크 셔츠 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  6
+    },
+    {
+        "code":  "OMW26520",
+        "name":  "오후스 DRY 크리스탈다운 점퍼 - M",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  6
+    },
+    {
+        "code":  "OMW26176",
+        "name":  "[HYGGE HIKE] 프리마로프트 이볼브 플리스 자켓 - M",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OMW26K02",
+        "name":  "데니쉬 패턴 집업 스웨터 - M",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OWW26K01",
+        "name":  "데니쉬 패턴 후디 집업 스웨터 - W",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OUW26223",
+        "name":  "데니쉬 그래픽 기모 맨투맨 - U",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  3
+    },
+    {
+        "code":  "OWW26510",
+        "name":  "니트 카라 경량 크리스탈 다운 자켓 - W",
+        "designer":  "하준길",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OWU26104",
+        "name":  "데님 워크 자켓 - W",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OWU26205",
+        "name":  "[비메이트] 멀티 스트라이프 긴팔 티셔츠 - W",
+        "designer":  "우화진",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OUW26405",
+        "name":  "코듀로이 패딩 셔켓 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  31
+    },
+    {
+        "code":  "OWW26319",
+        "name":  "코듀로이 스커트 팬츠 - W",
+        "designer":  "우화진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  2
+    },
+    {
+        "code":  "OWU26382",
+        "name":  "펜리르 랩 스커트 팬츠(릴렉스 핏) - W",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  15
+    },
+    {
+        "code":  "OUW26173",
+        "name":  "[HYGGE HIKE] 프리마로프트 경량 패딩 후디 자켓 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  16
+    },
+    {
+        "code":  "OUW26173",
+        "name":  "[HYGGE HIKE] 프리마로프트 경량 패딩 후디 자켓 - U",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  16
+    },
+    {
+        "code":  "OWW26582",
+        "name":  "펜리르 고어 윈드스토퍼 크리스탈 구스 다운 자켓 - W",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OWW26518",
+        "name":  "올보르 DRY 크리스탈다운 후디 점퍼 - W",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OUW26109",
+        "name":  "앙커 덱 점퍼 - U",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OUW26179",
+        "name":  "유틸리티 플리스 자켓 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OUW26671",
+        "name":  "유틸리티 플리스 베스트 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OUW26180",
+        "name":  "WOOL 100 플리스 자켓 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  14
+    },
+    {
+        "code":  "OUU26273",
+        "name":  "와플 반집업 후디 맨투맨 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OUW26222",
+        "name":  "빅 폴라베어 기모 후디 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  3
+    },
+    {
+        "code":  "OUU26121",
+        "name":  "레터링 후디 집업 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  1
+    },
+    {
+        "code":  "OWW26K04",
+        "name":  "[비메이트] 스트라이프 카라넥 스웨터 - W",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OMW26471",
+        "name":  "LNT 패딩 셔츠 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OMW26K06",
+        "name":  "버튼넥 투톤 스웨터 - M",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OMW26K05",
+        "name":  "버튼넥 자가드 스웨터 - M",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OUW26K03",
+        "name":  "[비메이트] 스트라이프 스웨터 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  6
+    },
+    {
+        "code":  "OWW26277",
+        "name":  "폴라텍 플리스 버튼넥 티셔츠 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OWW26380",
+        "name":  "폴라텍 플리스 팬츠 (릴렉스 핏) - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OWW26278",
+        "name":  "그리드 패턴 플리스 버튼넥 티셔츠 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OMW26276",
+        "name":  "그리드 패턴 플리스 버튼넥 티셔츠 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OMW26275",
+        "name":  "폴라텍 플리스 버튼넥 티셔츠 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  11
+    },
+    {
+        "code":  "OUU26332",
+        "name":  "[비메이트] 피그먼트 트레이닝 스트레이트 팬츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "",
+        "sourcing_md":  "김소희",
+        "pattern":  "황윤준",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OUU26332",
+        "name":  "[비메이트] 피그먼트 트레이닝 스트레이트 팬츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "",
+        "sourcing_md":  "김소희",
+        "pattern":  "황윤준",
+        "status":  "완료",
+        "reply_lt":  13
+    },
+    {
+        "code":  "OMW26178",
+        "name":  "[HYGGE HIKE] 롱파일 플리스 스탠드넥 자켓 - M",
+        "designer":  "김혜민",
+        "plan_md":  "",
+        "sourcing_md":  "김소희",
+        "pattern":  "정준호",
+        "status":  "완료",
+        "reply_lt":  8
+    },
+    {
+        "code":  "OMW26523",
+        "name":  "하티 워시드 코듀로이 크리스탈다운 후디 점퍼 - M",
+        "designer":  "최예나",
+        "plan_md":  "",
+        "sourcing_md":  "박영환",
+        "pattern":  "유영은",
+        "status":  "완료",
+        "reply_lt":  7
+    },
+    {
+        "code":  "OWW26524",
+        "name":  "허그 크리스탈 구스다운 점퍼 - W",
+        "designer":  "우화진",
+        "plan_md":  "",
+        "sourcing_md":  "김소희",
+        "pattern":  "유영은",
+        "status":  "완료",
+        "reply_lt":  12
+    },
+    {
+        "code":  "OWW26319",
+        "name":  "코듀로이 스커트 팬츠 - W",
+        "designer":  "우화진",
+        "plan_md":  "",
+        "sourcing_md":  "임미영",
+        "pattern":  "유영은",
+        "status":  "완료",
+        "reply_lt":  5
+    },
+    {
+        "code":  "OXW26127",
+        "name":  "저지 기모 코듀로이 스텐넥 집업 - K",
+        "designer":  "하준길",
+        "plan_md":  "",
+        "sourcing_md":  "임미영",
+        "pattern":  "황윤준",
+        "status":  "완료",
+        "reply_lt":  18
+    },
+    {
+        "code":  "OXW26115",
+        "name":  "티르 퀼팅 후디 자켓 - K",
+        "designer":  "이가진",
+        "plan_md":  "",
+        "sourcing_md":  "임미영",
+        "pattern":  "유영은",
+        "status":  "완료",
+        "reply_lt":  18
+    },
+    {
+        "code":  "OWU26382",
+        "name":  "팬리르 랩 스커트 팬츠 - W",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OWW26319",
+        "name":  "코듀로이 스커트 팬츠 -W",
+        "designer":  "우화진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  9
+    },
+    {
+        "code":  "OUU26404",
+        "name":  "코듀로이 체크 셔츠 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  57
+    },
+    {
+        "code":  "OMW26576",
+        "name":  "하이퍼 크리스탈 구스다운 후디 점퍼 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환",
+        "pattern":  "홍정인",
+        "status":  "완료",
+        "reply_lt":  2
+    },
+    {
+        "code":  "OUW26405",
+        "name":  "코듀로이 패딩 셔켓 - U",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "박영환",
+        "pattern":  "김병관",
+        "status":  "완료",
+        "reply_lt":  2
+    }
+];
+const SCHEDULE = [
+    {
+        "date":  "2026-04-13",
+        "time":  "09:00",
+        "vendor":  "(주)엘엔비",
+        "code":  "OWU26333",
+        "name":  "소프트 골지 트레이닝 스트레이트 팬츠 - W",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "박영환"
+    },
+    {
+        "date":  "2026-04-13",
+        "time":  "09:00",
+        "vendor":  "(주)엘엔비",
+        "code":  "OWU26212",
+        "name":  "소프트 골지 반집업 맨투맨 - W",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "박영환"
+    },
+    {
+        "date":  "2026-04-13",
+        "time":  "09:00",
+        "vendor":  "(주)엘엔비",
+        "code":  "OWU26122",
+        "name":  "소프트 골지 후디 집업 - W",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "박영환"
+    },
+    {
+        "date":  "2026-04-13",
+        "time":  "13:30",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUU26211",
+        "name":  "피그먼트 아플리케 후디 티셔츠 - U",
+        "designer":  "최예나",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-13",
+        "time":  "13:30",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUW26335",
+        "name":  "스몰 폴라베어 기모 트레이닝 조거 팬츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-13",
+        "time":  "13:30",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OWW26336",
+        "name":  "케이블 자가드 트레이닝 스트레이트 팬츠 - W",
+        "designer":  "우화진",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-13",
+        "time":  "13:30",
+        "vendor":  "주식회사 마벨플러스",
+        "code":  "OWW26110",
+        "name":  "노르딕 자카드 울 자켓 - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-13",
+        "time":  "14:00",
+        "vendor":  "(주)금담",
+        "code":  "OWW26278",
+        "name":  "그리드 패턴 플리스 버튼넥 티셔츠 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-13",
+        "time":  "14:00",
+        "vendor":  "(주)금담",
+        "code":  "OWW26277",
+        "name":  "폴라텍 플리스 버튼넥 티셔츠 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-13",
+        "time":  "14:00",
+        "vendor":  "주식회사오디에스컴퍼니",
+        "code":  "OWW26Q01",
+        "name":  "코듀로이 스커트 - W",
+        "designer":  "우화진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-13",
+        "time":  "14:00",
+        "vendor":  "주식회사오디에스컴퍼니",
+        "code":  "OWW26319",
+        "name":  "코듀로이 스커트 팬츠 - W",
+        "designer":  "우화진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-13",
+        "time":  "14:00",
+        "vendor":  "(주)금담",
+        "code":  "OWW26380",
+        "name":  "폴라텍 플리스 팬츠 (릴렉스 핏) - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-15",
+        "time":  "10:00",
+        "vendor":  "(주)금담",
+        "code":  "OUU26204",
+        "name":  "[비메이트] 데니쉬 스트라이프 긴팔 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-15",
+        "time":  "10:00",
+        "vendor":  "(주)금담",
+        "code":  "OUU26203",
+        "name":  "[비메이트] 멀티 스트라이프 긴팔 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-15",
+        "time":  "10:00",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUU26211",
+        "name":  "피그먼트 아플리케 후디 티셔츠 - U",
+        "designer":  "최예나",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-15",
+        "time":  "10:00",
+        "vendor":  "유니코글로벌 아이앤씨",
+        "code":  "OMU26101",
+        "name":  "유틸리티 후디 자켓 - M",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-15",
+        "time":  "10:00",
+        "vendor":  "(주)금담",
+        "code":  "OMW26379",
+        "name":  "폴라텍 플리스 조거 팬츠 (릴렉스 핏) - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-15",
+        "time":  "10:00",
+        "vendor":  "(주)금담",
+        "code":  "OMW26276",
+        "name":  "그리드 패턴 플리스 버튼넥 티셔츠 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-15",
+        "time":  "10:00",
+        "vendor":  "(주)금담",
+        "code":  "OMW26275",
+        "name":  "폴라텍 플리스 버튼넥 티셔츠 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-15",
+        "time":  "10:30",
+        "vendor":  "(주)아이보리",
+        "code":  "OUW26179",
+        "name":  "유틸리티 플리스 자켓 - U",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-15",
+        "time":  "10:30",
+        "vendor":  "주식회사오디에스컴퍼니",
+        "code":  "OUU26303",
+        "name":  "우븐 카고 팬츠 (와이드 핏) - U",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-15",
+        "time":  "10:30",
+        "vendor":  "주식회사오디에스컴퍼니",
+        "code":  "OMW26320",
+        "name":  "코듀로이 커브드 카고 팬츠 (와이드 핏) - M",
+        "designer":  "우화진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-15",
+        "time":  "11:00",
+        "vendor":  "(주)아이블에프앤씨",
+        "code":  "OUW26111",
+        "name":  "휘게 노르딕패턴 플리스 후디 자켓 - U",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-15",
+        "time":  "11:00",
+        "vendor":  "(주)알피티트레이딩",
+        "code":  "OMW26523",
+        "name":  "하티 워시드 코듀로이 크리스탈다운 후디 점퍼 - M",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "박영환"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "10:00",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OXW26228",
+        "name":  "화이트 베어 그래픽 기모 맨투맨 - K",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "10:00",
+        "vendor":  "유니코글로벌 아이앤씨",
+        "code":  "OWW26509",
+        "name":  "에이르 크리스탈 다운 자켓 - W",
+        "designer":  "이가진",
+        "plan_md":  "손향진",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "10:00",
+        "vendor":  "유니코글로벌 아이앤씨",
+        "code":  "OWU26172",
+        "name":  "로프텐 후디 자켓 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)금담",
+        "code":  "OUU26204",
+        "name":  "[비메이트] 데니쉬 스트라이프 긴팔 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)금담",
+        "code":  "OUU26203",
+        "name":  "[비메이트] 멀티 스트라이프 긴팔 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUW26223",
+        "name":  "데니쉬 그래픽 기모 맨투맨 - U",
+        "designer":  "김한별",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUW26222",
+        "name":  "빅 폴라베어 기모 후디 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUU26207",
+        "name":  "[비메이트] 피그먼트 레터링 그래픽 맨투맨 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUU26202",
+        "name":  "[비메이트] 피그먼트 긴팔 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUW26221",
+        "name":  "빅 폴라베어 기모 맨투맨 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUU26332",
+        "name":  "[비메이트] 피그먼트 트레이닝 스트레이트 팬츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)금담",
+        "code":  "OXW26292",
+        "name":  "그리드 패턴 플리스 반집업 티셔츠 - K",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)금담",
+        "code":  "OXW26291",
+        "name":  "폴라텍 플리스 반집업 티셔츠 - K",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)금담",
+        "code":  "OXW26391",
+        "name":  "폴라텍 플리스 팬츠 (릴렉스 핏) - K",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)금담",
+        "code":  "OXW26127",
+        "name":  "저지 기모 코듀로이 스탠넥 집업 - K",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "주식회사 마벨플러스",
+        "code":  "OWW26511",
+        "name":  "프리그 크리스탈다운 후디 점퍼 - W",
+        "designer":  "하준길",
+        "plan_md":  "유영은",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)금담",
+        "code":  "OXW26339",
+        "name":  "저지 기모 코듀로이 트레이닝 스트레이트 팬츠 - K",
+        "designer":  "하준길",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)금담",
+        "code":  "OWW26W71",
+        "name":  "폴라텍 플리스 원피스 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)금담",
+        "code":  "OXU26214",
+        "name":  "멀티 스트라이프 긴팔 티셔츠 - K",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "13:30",
+        "vendor":  "(주)금담",
+        "code":  "OWU26205",
+        "name":  "[비메이트] 멀티 스트라이프 긴팔 티셔츠 - W",
+        "designer":  "우화진",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "14:00",
+        "vendor":  "(주)알피티트레이딩",
+        "code":  "OWW26577",
+        "name":  "하이퍼 크리스탈 구스다운 후디 점퍼 - W",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "15:00",
+        "vendor":  "(주)아이블에프앤씨",
+        "code":  "OWW26113",
+        "name":  "휘게 노르딕패턴 플리스 자켓 - W",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "15:00",
+        "vendor":  "(주)아이블에프앤씨",
+        "code":  "OWW26601",
+        "name":  "휘게 노르딕패턴 플리스 베스트 (Reversible) - W",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-16",
+        "time":  "15:00",
+        "vendor":  "(주)아이블에프앤씨",
+        "code":  "OXW26112",
+        "name":  "휘게 노르딕패턴 플리스 후디 자켓 - K",
+        "designer":  "최예나",
+        "plan_md":  "유영은",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-17",
+        "time":  "10:00",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUW26222",
+        "name":  "빅 폴라베어 기모 후디 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-17",
+        "time":  "10:00",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUU26332",
+        "name":  "[비메이트] 피그먼트 트레이닝 스트레이트 팬츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-17",
+        "time":  "10:00",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUU26207",
+        "name":  "[비메이트] 피그먼트 레터링 그래픽 맨투맨 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-17",
+        "time":  "10:00",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUU26202",
+        "name":  "[비메이트] 피그먼트 긴팔 티셔츠 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-17",
+        "time":  "10:00",
+        "vendor":  "(주)에스더블유아이이노베이션",
+        "code":  "OUW26221",
+        "name":  "빅 폴라베어 기모 맨투맨 - U",
+        "designer":  "김영예",
+        "plan_md":  "황윤준",
+        "sourcing_md":  "김소희"
+    },
+    {
+        "date":  "2026-04-17",
+        "time":  "10:30",
+        "vendor":  "(주)금담",
+        "code":  "OMW26279",
+        "name":  "[HYGGE HIKE] 프리마로프트 이볼브 반집업 후디 - M",
+        "designer":  "김혜민",
+        "plan_md":  "정준호",
+        "sourcing_md":  "임미영"
+    },
+    {
+        "date":  "2026-04-17",
+        "time":  "11:00",
+        "vendor":  "(주)알피티트레이딩",
+        "code":  "OMW26522",
+        "name":  "하티 워시드 크리스탈다운 후디 점퍼 - M",
+        "designer":  "이가진",
+        "plan_md":  "유영은",
+        "sourcing_md":  "박영환"
+    },
+    {
+        "date":  "2026-04-17",
+        "time":  "11:00",
+        "vendor":  "(주)알피티트레이딩",
+        "code":  "OMW26576",
+        "name":  "하이퍼 크리스탈 구스다운 후디 점퍼 - M",
+        "designer":  "강은미",
+        "plan_md":  "정준호",
+        "sourcing_md":  "박영환"
+    }
+];
+const PATTERN_MAP = {
+    "OEU26299":  "홍정인",
+    "OMU26101":  "홍정인",
+    "OMU26103":  "홍정인",
+    "OMU26105":  "홍정인",
+    "OMU26107":  "홍정인",
+    "OMU26171":  "홍정인",
+    "OMU26274":  "홍정인",
+    "OMU26301":  "홍정인",
+    "OMU26304":  "홍정인",
+    "OMU26306":  "홍정인",
+    "OMU26309":  "홍정인",
+    "OMU26312":  "홍정인",
+    "OMU26371":  "홍정인",
+    "OMU26372":  "홍정인",
+    "OMU26373":  "홍정인",
+    "OMW26114":  "홍정인",
+    "OMW26126":  "홍정인",
+    "OMW26175":  "홍정인",
+    "OMW26176":  "홍정인",
+    "OMW26178":  "홍정인",
+    "OMW26227":  "홍정인",
+    "OMW26275":  "홍정인",
+    "OMW26276":  "홍정인",
+    "OMW26279":  "홍정인",
+    "OMW26314":  "홍정인",
+    "OMW26316":  "홍정인",
+    "OMW26317":  "홍정인",
+    "OMW26320":  "홍정인",
+    "OMW26338":  "홍정인",
+    "OMW26374":  "홍정인",
+    "OMW26377":  "홍정인",
+    "OMW26378":  "홍정인",
+    "OMW26379":  "홍정인",
+    "OMW26471":  "홍정인",
+    "OMW26504":  "홍정인",
+    "OMW26506":  "홍정인",
+    "OMW26508":  "홍정인",
+    "OMW26513":  "홍정인",
+    "OMW26517":  "홍정인",
+    "OMW26520":  "홍정인",
+    "OMW26522":  "홍정인",
+    "OMW26523":  "홍정인",
+    "OMW26527":  "홍정인",
+    "OMW26529":  "김병관",
+    "OMW26573":  "홍정인",
+    "OMW26576":  "홍정인",
+    "OMW26578":  "홍정인",
+    "OMW26581":  "홍정인",
+    "OMW26K02":  "김병관",
+    "OMW26K05":  "김병관",
+    "OMW26K06":  "김병관",
+    "OUU26121":  "홍정인",
+    "OUU26201":  "홍정인",
+    "OUU26202":  "홍정인",
+    "OUU26203":  "홍정인",
+    "OUU26204":  "홍정인",
+    "OUU26206":  "홍정인",
+    "OUU26207":  "홍정인",
+    "OUU26208":  "홍정인",
+    "OUU26209":  "홍정인",
+    "OUU26211":  "홍정인",
+    "OUU26271":  "홍정인",
+    "OUU26272":  "홍정인",
+    "OUU26273":  "홍정인",
+    "OUU26303":  "김병관",
+    "OUU26331":  "홍정인",
+    "OUU26332":  "홍정인",
+    "OUU26402":  "김병관",
+    "OUU26403":  "김병관",
+    "OUU26404":  "김병관",
+    "OUW26109":  "김병관",
+    "OUW26111":  "김병관",
+    "OUW26173":  "홍정인",
+    "OUW26179":  "홍정인",
+    "OUW26180":  "홍정인",
+    "OUW26221":  "홍정인",
+    "OUW26222":  "홍정인",
+    "OUW26223":  "홍정인",
+    "OUW26224":  "홍정인",
+    "OUW26225":  "홍정인",
+    "OUW26226":  "홍정인",
+    "OUW26229":  "홍정인",
+    "OUW26334":  "홍정인",
+    "OUW26335":  "홍정인",
+    "OUW26376":  "홍정인",
+    "OUW26405":  "김병관",
+    "OUW26406":  "김병관",
+    "OUW26502":  "김병관",
+    "OUW26503":  "김병관",
+    "OUW26515":  "김병관",
+    "OUW26571":  "홍정인",
+    "OUW26572":  "홍정인",
+    "OUW26574":  "홍정인",
+    "OUW26575":  "홍정인",
+    "OUW26580":  "홍정인",
+    "OUW26671":  "홍정인",
+    "OUW26K03":  "김병관",
+    "OWU26102":  "김병관",
+    "OWU26104":  "김병관",
+    "OWU26106":  "김병관",
+    "OWU26108":  "김병관",
+    "OWU26122":  "김병관",
+    "OWU26123":  "김병관",
+    "OWU26172":  "김병관",
+    "OWU26205":  "김병관",
+    "OWU26212":  "김병관",
+    "OWU26213":  "김병관",
+    "OWU26302":  "김병관",
+    "OWU26305":  "김병관",
+    "OWU26307":  "김병관",
+    "OWU26308":  "김병관",
+    "OWU26310":  "김병관",
+    "OWU26311":  "김병관",
+    "OWU26313":  "김병관",
+    "OWU26333":  "김병관",
+    "OWU26382":  "김병관",
+    "OWU26771":  "김병관",
+    "OWU26Q71":  "김병관",
+    "OWW26110":  "김병관",
+    "OWW26113":  "김병관",
+    "OWW26116":  "김병관",
+    "OWW26117":  "김병관",
+    "OWW26124":  "김병관",
+    "OWW26125":  "김병관",
+    "OWW26174":  "김병관",
+    "OWW26177":  "김병관",
+    "OWW26277":  "김병관",
+    "OWW26278":  "김병관",
+    "OWW26315":  "김병관",
+    "OWW26318":  "김병관",
+    "OWW26319":  "김병관",
+    "OWW26321":  "김병관",
+    "OWW26336":  "김병관",
+    "OWW26337":  "김병관",
+    "OWW26375":  "김병관",
+    "OWW26380":  "김병관",
+    "OWW26505":  "김병관",
+    "OWW26507":  "김병관",
+    "OWW26509":  "김병관",
+    "OWW26510":  "김병관",
+    "OWW26511":  "김병관",
+    "OWW26512":  "김병관",
+    "OWW26514":  "김병관",
+    "OWW26516":  "김병관",
+    "OWW26518":  "김병관",
+    "OWW26521":  "김병관",
+    "OWW26524":  "김병관",
+    "OWW26525":  "김병관",
+    "OWW26526":  "김병관",
+    "OWW26528":  "김병관",
+    "OWW26530":  "김병관",
+    "OWW26577":  "김병관",
+    "OWW26579":  "김병관",
+    "OWW26582":  "김병관",
+    "OWW26601":  "김병관",
+    "OWW26602":  "김병관",
+    "OWW26K01":  "김병관",
+    "OWW26K04":  "김병관",
+    "OWW26Q01":  "김병관",
+    "OWW26Q02":  "김병관",
+    "OWW26Q03":  "김병관",
+    "OWW26W01":  "김병관",
+    "OWW26W71":  "김병관",
+    "OXU26214":  "홍정인",
+    "OXW26112":  "홍정인",
+    "OXW26115":  "홍정인",
+    "OXW26127":  "홍정인",
+    "OXW26191":  "홍정인",
+    "OXW26228":  "홍정인",
+    "OXW26291":  "홍정인",
+    "OXW26292":  "홍정인",
+    "OXW26339":  "홍정인",
+    "OXW26391":  "홍정인",
+    "OXW26519":  "홍정인",
+    "OXW26591":  "홍정인",
+    "OMU25101":  "홍정인",
+    "OMU25103":  "홍정인",
+    "OMU25105":  "홍정인",
+    "OMU25107":  "홍정인",
+    "OMU25301":  "홍정인",
+    "OMU25304":  "홍정인",
+    "OMU25306":  "홍정인",
+    "OMU25308":  "홍정인",
+    "OMU25310":  "홍정인",
+    "OMU25312":  "홍정인",
+    "OMU25371":  "홍정인",
+    "OMU25372":  "홍정인",
+    "OMU25374":  "홍정인",
+    "OMU25471":  "홍정인",
+    "OMW25174":  "홍정인",
+    "OMW25314":  "홍정인",
+    "OMW25316":  "홍정인",
+    "OMW25318":  "홍정인",
+    "OMW25320":  "홍정인",
+    "OMW25375":  "홍정인",
+    "OMW25377":  "홍정인",
+    "OMW25379":  "홍정인",
+    "OMW25380":  "홍정인",
+    "OMW25383":  "홍정인",
+    "OMW25401":  "홍정인",
+    "OMW25404":  "김병관",
+    "OMW25501":  "홍정인",
+    "OMW25504":  "홍정인",
+    "OMW25508":  "홍정인",
+    "OMW25511":  "홍정인",
+    "OMW25516":  "홍정인",
+    "OMW25519":  "홍정인",
+    "OMW25520":  "홍정인",
+    "OMW25522":  "홍정인",
+    "OMW25524":  "홍정인",
+    "OMW25527":  "홍정인",
+    "OMW25573":  "홍정인",
+    "OMW25575":  "홍정인",
+    "OMW25578":  "홍정인",
+    "OMW25580":  "홍정인",
+    "OMW25582":  "홍정인",
+    "OMW25583":  "홍정인",
+    "OMW25584":  "홍정인",
+    "OMW25672":  "홍정인",
+    "OUU25121":  "김병관",
+    "OUU25171":  "홍정인",
+    "OUU25201":  "김병관",
+    "OUU25202":  "김병관",
+    "OUU25204":  "김병관",
+    "OUU25205":  "김병관",
+    "OUU25206":  "김병관",
+    "OUU25207":  "김병관",
+    "OUU25208":  "김병관",
+    "OUU25209":  "김병관",
+    "OUU25210":  "김병관",
+    "OUU25211":  "김병관",
+    "OUU25217":  "김병관",
+    "OUU25240":  "김병관",
+    "OUU25241":  "김병관",
+    "OUU25242":  "김병관",
+    "OUU25251":  "김병관",
+    "OUU25252":  "김병관",
+    "OUU25271":  "홍정인",
+    "OUU25272":  "홍정인",
+    "OUU25273":  "홍정인",
+    "OUU25274":  "홍정인",
+    "OUU25330":  "홍정인",
+    "OUU25331":  "홍정인",
+    "OUU25402":  "홍정인",
+    "OUU25403":  "김병관",
+    "OUW25110":  "홍정인",
+    "OUW25112":  "김병관",
+    "OUW25115":  "김병관",
+    "OUW25123":  "김병관",
+    "OUW25173":  "홍정인",
+    "OUW25175":  "홍정인",
+    "OUW25220":  "김병관",
+    "OUW25221":  "김병관",
+    "OUW25222":  "김병관",
+    "OUW25223":  "김병관",
+    "OUW25224":  "홍정인",
+    "OUW25225":  "김병관",
+    "OUW25226":  "김병관",
+    "OUW25227":  "김병관",
+    "OUW25228":  "김병관",
+    "OUW25275":  "홍정인",
+    "OUW25335":  "김병관",
+    "OUW25336":  "홍정인",
+    "OUW25382":  "홍정인",
+    "OUW25503":  "홍정인",
+    "OUW25518":  "홍정인",
+    "OUW25571":  "홍정인",
+    "OUW25673":  "홍정인",
+    "OWU25102":  "김병관",
+    "OWU25104":  "김병관",
+    "OWU25106":  "김병관",
+    "OWU25108":  "김병관",
+    "OWU25109":  "김병관",
+    "OWU25122":  "김병관",
+    "OWU25172":  "김병관",
+    "OWU25203":  "김병관",
+    "OWU25214":  "김병관",
+    "OWU25215":  "김병관",
+    "OWU25216":  "김병관",
+    "OWU25253":  "김병관",
+    "OWU25302":  "김병관",
+    "OWU25305":  "김병관",
+    "OWU25307":  "김병관",
+    "OWU25309":  "김병관",
+    "OWU25311":  "김병관",
+    "OWU25313":  "김병관",
+    "OWU25332":  "김병관",
+    "OWU25333":  "김병관",
+    "OWU25373":  "김병관",
+    "OWU25Q01":  "김병관",
+    "OWU25Q71":  "김병관",
+    "OWU25W01":  "김병관",
+    "OWU25W71":  "김병관",
+    "OWW25111":  "김병관",
+    "OWW25113":  "김병관",
+    "OWW25114":  "김병관",
+    "OWW25117":  "김병관",
+    "OWW25118":  "김병관",
+    "OWW25119":  "김병관",
+    "OWW25120":  "김병관",
+    "OWW25229":  "김병관",
+    "OWW25230":  "김병관",
+    "OWW25276":  "김병관",
+    "OWW25315":  "김병관",
+    "OWW25317":  "김병관",
+    "OWW25319":  "김병관",
+    "OWW25321":  "김병관",
+    "OWW25337":  "김병관",
+    "OWW25376":  "김병관",
+    "OWW25378":  "김병관",
+    "OWW25381":  "김병관",
+    "OWW25406":  "김병관",
+    "OWW25407":  "김병관",
+    "OWW25502":  "김병관",
+    "OWW25505":  "김병관",
+    "OWW25507":  "김병관",
+    "OWW25509":  "김병관",
+    "OWW25510":  "김병관",
+    "OWW25512":  "김병관",
+    "OWW25517":  "김병관",
+    "OWW25521":  "김병관",
+    "OWW25523":  "김병관",
+    "OWW25525":  "김병관",
+    "OWW25526":  "김병관",
+    "OWW25528":  "김병관",
+    "OWW25572":  "김병관",
+    "OWW25574":  "김병관",
+    "OWW25576":  "김병관",
+    "OWW25577":  "김병관",
+    "OWW25579":  "김병관",
+    "OWW25601":  "김병관",
+    "OWW25671":  "김병관",
+    "OWW25K01":  "김병관",
+    "OWW25K02":  "김병관",
+    "OWW25Q02":  "김병관",
+    "OWW25Q03":  "김병관",
+    "OWW25Q05":  "김병관",
+    "OWW25Q72":  "김병관",
+    "OWW25Q73":  "김병관",
+    "OWW25W72":  "김병관",
+    "OXU25212":  "홍정인",
+    "OXU25213":  "홍정인",
+    "OXU25254":  "홍정인",
+    "OXU25334":  "홍정인",
+    "OXW25176":  "홍정인",
+    "OXW25231":  "홍정인",
+    "OXW25506":  "홍정인",
+    "OXW25581":  "홍정인",
+    "OXW25Q04":  "홍정인"
+};
+
+const seasonLabel = { FALL: 'FALL', WINTER: 'WINTER', TTL: '전체 합계' };
+const seasonOrder = ['TTL', 'FALL', 'WINTER'];
+
+function fmtPct(v) {
+  if (v === null || v === undefined) return '-';
+  return Math.round(v * 100) + '%';
+}
+
+function fmtTime10(t) {
+  if (!t) return '-';
+  const m = String(t).match(/^(\d{1,2}):(\d{2})/);
+  if (!m) return t;
+  let h = parseInt(m[1], 10);
+  let min = parseInt(m[2], 10);
+  min = Math.round(min / 10) * 10;
+  if (min === 60) { min = 0; h += 1; }
+  return `${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')}`;
+}
+
+function addMinutes(hhmm, mins) {
+  const m = String(hhmm).match(/^(\d{1,2}):(\d{2})/);
+  if (!m) return hhmm;
+  let h = parseInt(m[1], 10);
+  let min = parseInt(m[2], 10);
+  min = Math.round(min / 10) * 10 + mins;
+  h += Math.floor(min / 60);
+  min = min % 60;
+  return `${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')}`;
+}
+
+function assignSequentialTimes(rows) {
+  let curDate = null;
+  let baseTime = null;
+  let idx = 0;
+  rows.forEach(r => {
+    if (r.date !== curDate) {
+      curDate = r.date;
+      baseTime = r.time || '09:00';
+      idx = 0;
+    }
+    r.displayTime = addMinutes(baseTime, idx * 10);
+    idx += 1;
+  });
+  return rows;
+}
+
+function esc(s) {
+  if (s === null || s === undefined) return '';
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function midInfo(code) {
+  if (!code || code.length < 2) return { cls: '', label: '', dot: '' };
+  const ch = code.charAt(1).toUpperCase();
+  if (ch === 'W') return { cls: 'mid-women', dot: 'dot-women', label: '여자' };
+  if (ch === 'U') return { cls: 'mid-uni', dot: 'dot-uni', label: '유니' };
+  if (ch === 'M') return { cls: 'mid-men', dot: 'dot-men', label: '남자' };
+  if (ch === 'X') return { cls: 'mid-kids', dot: 'dot-kids', label: '키즈' };
+  return { cls: '', dot: '', label: '' };
+}
+
+function renderSummary() {
+  const wrap = document.getElementById('summaryCards');
+  wrap.innerHTML = '';
+  const rowsBySeason = {};
+  SUMMARY.rows.forEach(r => rowsBySeason[r.season] = r);
+  seasonOrder.forEach(season => {
+    const row = rowsBySeason[season];
+    if (!row) return;
+    const div = document.createElement('div');
+    div.className = 'card' + (season === 'TTL' ? ' total' : '');
+    div.innerHTML = `
+      <div class="season">${esc(seasonLabel[row.season] || row.season)}</div>
+      <div class="stat-row"><span>스타일수</span><b>${row.styles ?? '-'}</b></div>
+      <div class="stat-row"><span>APP 완료</span><b>${row.app_done ?? '-'} (${fmtPct(row.app_pct)})</b></div>
+      <div class="stat-row"><span>미접수</span><b>${row.not_received ?? 0}</b></div>
+      <div class="stat-row"><span>재QC</span><b>${row.reqc ?? 0}</b></div>
+      <div class="stat-row"><span>결재중</span><b>${row.in_approval ?? 0}</b></div>
+    `;
+    wrap.appendChild(div);
+  });
+}
+
+const EXAMPLE_OVERDUE = {
+  code: 'OWW26999', name: '(예시) 헤비 울 코트 - W', designer: '홍길동',
+  plan_md: '김기획', sourcing_md: '김소희', pattern: '이패턴', reply_lt: 14, isExample: true
+};
+
+function renderAlerts() {
+  let overdue = DETAIL.filter(d => d.status !== '완료' && (d.reply_lt || 0) >= 10);
+  const body = document.getElementById('alertBody');
+  const empty = document.getElementById('alertEmpty');
+  const table = document.getElementById('alertTable');
+  body.innerHTML = '';
+  if (overdue.length === 0) {
+    overdue = [EXAMPLE_OVERDUE];
+  }
+  table.style.display = '';
+  empty.style.display = 'none';
+  overdue.sort((a, b) => (b.reply_lt || 0) - (a.reply_lt || 0));
+  overdue.forEach(d => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${esc(d.code) || '-'}</td>
+      <td class="name-col" title="${esc(d.name)}">${esc(d.name) || '-'}${d.isExample ? '<span class="alert-example-tag">예시</span>' : ''}</td>
+      <td>${esc(d.designer) || '-'}</td>
+      <td>${esc(d.plan_md) || '-'}</td>
+      <td>${esc(d.sourcing_md) || '-'}</td>
+      <td>${esc(d.pattern) || '-'}</td>
+      <td>${d.reply_lt}일</td>
+    `;
+    body.appendChild(tr);
+  });
+}
+
+function businessWeekRange(dates) {
+  if (!dates.length) return { title: 'QC 스케줄', range: '' };
+  const sorted = [...dates].sort();
+  const start = new Date(sorted[0]);
+  const dow = start.getDay(); // 0 Sun .. 6 Sat
+  const diffToMon = dow === 0 ? -6 : 1 - dow;
+  const monday = new Date(start);
+  monday.setDate(start.getDate() + diffToMon);
+  const friday = new Date(monday);
+  friday.setDate(monday.getDate() + 4);
+  const fmt = d => `${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  const month = monday.getMonth() + 1;
+  const weekOfMonth = Math.ceil(monday.getDate() / 7);
+  const yy = String(monday.getFullYear()).slice(2);
+  return {
+    title: `${month}월 ${weekOfMonth}주차 QC 스케줄`,
+    range: `(${yy}${fmt(monday)}-${yy}${fmt(friday)}) · 영업일 5일 기준`,
+    monday, friday
+  };
+}
+
+function populateDateFilter() {
+  const sel = document.getElementById('dateFilter');
+  const uniqueDates = [...new Set(SCHEDULE.map(r => r.date))].sort();
+  sel.innerHTML = '';
+  const allOpt = document.createElement('option');
+  allOpt.value = 'ALL';
+  allOpt.textContent = `전체 보기 (${uniqueDates.length}일)`;
+  sel.appendChild(allOpt);
+  uniqueDates.forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d;
+    const count = SCHEDULE.filter(r => r.date === d).length;
+    opt.textContent = `${d} (${count}건)`;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener('change', () => renderSchedule(sel.value));
+}
+
+function renderSchedule(filterDate) {
+  filterDate = filterDate || 'ALL';
+  const designerCount = {};
+  SCHEDULE.forEach(r => {
+    designerCount[r.designer] = (designerCount[r.designer] || 0) + 1;
+  });
+
+  const source = filterDate === 'ALL' ? SCHEDULE : SCHEDULE.filter(r => r.date === filterDate);
+
+  const rows = source.map(r => ({
+    ...r,
+    pattern: PATTERN_MAP[r.code] || '-',
+    dcount: designerCount[r.designer] || 0
+  }));
+
+  rows.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    if (a.vendor !== b.vendor) return a.vendor.localeCompare(b.vendor, 'ko');
+    if (a.dcount !== b.dcount) return a.dcount - b.dcount;
+    return (a.designer || '').localeCompare(b.designer || '', 'ko');
+  });
+
+  assignSequentialTimes(rows);
+
+  const label = businessWeekRange(SCHEDULE.map(r => r.date));
+  document.getElementById('weekTitle').textContent = label.title;
+  document.getElementById('weekRange').textContent = label.range;
+
+  const body = document.getElementById('scheduleBody');
+  body.innerHTML = '';
+  let prevDate = null;
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    if (prevDate !== null && r.date !== prevDate) {
+      tr.className = 'date-break';
+    }
+    prevDate = r.date;
+    const mid = midInfo(r.code);
+    tr.innerHTML = `
+      <td class="date-cell">${esc(r.date) || '-'}</td>
+      <td>${fmtTime10(r.displayTime)}</td>
+      <td>${esc(r.vendor) || '-'}</td>
+      <td><span class="mid-badge ${mid.cls}"><span class="mid-dot ${mid.dot}"></span>${esc(r.code) || '-'}</span></td>
+      <td class="name-col" title="${esc(r.name)}">${esc(r.name) || '-'}</td>
+      <td>${esc(r.designer) || '-'}</td>
+      <td class="pattern-cell">${esc(r.pattern)}</td>
+      <td>${esc(r.plan_md) || '-'}</td>
+      <td>${esc(r.sourcing_md) || '-'}</td>
+    `;
+    body.appendChild(tr);
+  });
+}
+
+renderSummary();
+renderAlerts();
+populateDateFilter();
+renderSchedule();
+</script>
